@@ -1,5 +1,5 @@
 /* Correctif identité PWA - aucun changement de données ou de logique métier. */
-const CACHE='lanceur-asei-v1-0-test-1-identity-1',FILES=['./','./index.html','./style.css','./model.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icons/proximite.png','./icons/pv.png','./icons/glpi.png','./icons/fichiers.png','./icons/planning.png'];
+const CACHE='lanceur-asei-v1-0-definitive-1-identity-1',FILES=['./','./index.html','./style.css','./model.js','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icons/proximite.png','./icons/pv.png','./icons/glpi.png','./icons/fichiers.png','./icons/planning.png'];
 const PREFIX='lanceur-asei-';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
