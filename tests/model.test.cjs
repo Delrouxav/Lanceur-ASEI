@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),M=require('../model.js');
+let s=M.defaults();
+assert.equal(M.APPS.length,5);assert.equal(new Set(M.APPS.map(a=>a.package)).size,5);
+for(let url of ['javascript:alert(1)','http://example.test/','file:///example','https://user:pass@example.com/','https://foo bar/','https://','data:text/html,hi','//example.org/'])assert.throws(()=>M.safeUrl(url));
+assert.equal(M.safeUrl('  https://example.org/app  '),'https://example.org/app');
+s.urls.pv='https://example.org/pv/';s.urls.proximite='https://example.org/suivi/';
+s=M.toggle(s,'pv');assert.equal(M.ordered(s)[0].id,'pv');
+s=M.shift(s,'planning',-1);assert.deepEqual(s.order,['proximite','pv','glpi','planning','fichiers']);
+let clone=M.restore(M.backup(s));assert.deepEqual(clone,s);
+assert.throws(()=>M.restore('bad'));assert.throws(()=>M.restore(JSON.stringify({kind:'planning-asei-backup',version:1,state:s})));
+assert.throws(()=>M.normalizeState({...s,order:['pv','pv','pv','pv','pv']}));
+assert.throws(()=>M.normalizeState({...s,urls:{...s.urls,pv:'javascript:alert(1)'}}));
+const text=M.backup({...s,recent:{id:'pv',time:new Date().toISOString()}});assert.equal(M.restore(text).recent,null);
+console.log('PASS: cinq identifiants distincts, HTTPS uniquement, favoris/ordre, sauvegarde-restauration, rejet des paramètres invalides.');

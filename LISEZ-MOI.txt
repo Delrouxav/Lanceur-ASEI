@@ -1,0 +1,81 @@
+LANCEUR ASEI — V1.0 TEST
+=======================
+
+APPLICATION INDEPENDANTE
+Ce lanceur regroupe les cinq applications existantes sans les fusionner.
+Il n'installe pas automatiquement les applications et ne modifie ni leurs
+fichiers, ni leurs bases Supabase, ni leurs paramètres. Aucune connexion
+Supabase ni compte supplémentaire n'est nécessaire.
+
+Applications :
+- Suivi Proximité ASEI
+- PV Déploiement ASEI
+- Remonte GLPI
+- Gestionnaire de fichiers ASEI
+- Planning ASEI
+
+INSTALLATION PWA WINDOWS — Chrome / Vivaldi
+1. Crée un nouveau dépôt GitHub nommé Lanceur-ASEI.
+2. Décompresse l'archive et place index.html, style.css, model.js, app.js,
+   manifest.webmanifest, sw.js, les icônes et le dossier icons à la racine.
+3. Commit puis push via GitHub Desktop.
+4. Dans GitHub, Settings > Pages, publie la branche main depuis / (root).
+5. Ouvre l'adresse HTTPS indiquée par GitHub Pages et installe le lanceur
+   depuis Chrome. Répète dans Vivaldi. Utilise ensuite l'icône du bureau.
+
+CONFIGURATION DES LIENS
+- Dans Paramètres, colle l'adresse HTTPS exacte de chacune de tes cinq PWA,
+  depuis son adresse GitHub Pages déjà utilisée. Enregistre.
+- Les adresses sont vides volontairement : les noms exacts des dépôts
+  publiés ne sont pas connus. Aucune adresse de démonstration prédéfinie.
+- N'utilise que des liens vers tes applications autorisées. N'enregistre
+  pas de mot de passe, de clé API ou de lien contenant un jeton secret.
+- Depuis l'accueil, clique Ouvrir. Chrome récent peut ouvrir la PWA
+  installée lorsque la capture des liens est activée. Selon le navigateur,
+  le réglage de capture et le chemin, un onglet peut s'ouvrir à la place.
+  Le lanceur PWA ne peut pas exécuter directement un raccourci Windows
+  ni imposer l'ouverture d'une fenêtre PWA existante.
+- Le nombre d'applications prêtes sur PWA indique les adresses configurées,
+  pas la disponibilité effective des sites ni leur installation.
+- L'étoile place une application parmi les favoris ; dans Paramètres,
+  les flèches changent l'ordre. Les favoris restent en tête.
+- Dernière ouverture demandée indique le dernier clic d'ouverture,
+  pas la réussite de la navigation.
+- Les paramètres sont mémorisés localement. Les deux navigateurs gardent
+  des réglages indépendants. Sauvegarde-les pour les réutiliser.
+
+ANDROID
+La version Android ouvre directement l'application native lorsqu'elle est
+installée et accessible. Le lanceur utilise les identifiants vérifiés dans
+les sources :
+  com.asei.suiviproximite
+  fr.asei.pvdeploiement
+  fr.remonte.glpi
+  fr.asei.gestionnairefichiers
+  fr.asei.planning
+Le bouton Actualiser relit la liste des applications. La version installée
+est affichée à partir d'Android. Si un APK n'est pas détecté, le lien PWA
+configuré permet de demander son ouverture dans le navigateur.
+Le lanceur ne recherche que ces cinq applications et ne nécessite aucune
+permission réseau, ni accès général aux fichiers. Il peut ouvrir un lien
+HTTPS dans un navigateur et utilise le sélecteur système pour les réglages.
+
+SAUVEGARDE / RESTAURATION
+Dans Paramètres, Sauvegarder produit un fichier
+Lanceur_ASEI_Parametres_....json.
+Sur PWA, le téléchargement utilise le dossier réglé dans le navigateur
+(ou demande la destination selon sa configuration). Sur Android, choisis
+le dossier et le nom dans le sélecteur Android.
+Restaurer permet de sélectionner un JSON, le vérifier, puis confirmer le
+remplacement des réglages. La sauvegarde contient uniquement la liste des
+adresses, l'ordre et les favoris ; elle n'est pas chiffrée. Les adresses
+doivent être HTTPS et ne doivent pas contenir de secrets. L'historique de
+dernière ouverture n'est pas inclus dans le JSON.
+Ne publie jamais tes sauvegardes dans le dépôt GitHub Pages.
+
+VALIDATION
+Tests de logique et interface JavaScript simulée réussis, avec fichiers
+invalides, adresses non HTTPS, favoris, ordre, mémorisation et restauration.
+Le navigateur réel et l'APK n'ont pas été testés dans cet environnement ;
+la compilation Android, la capture des liens et l'ouverture des vraies
+applications restent à valider sur tes appareils.

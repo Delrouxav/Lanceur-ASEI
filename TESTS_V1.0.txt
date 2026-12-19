@@ -1,0 +1,42 @@
+Résultats Lanceur ASEI V1.0 TEST — ................ : .../25
+A faire depuis l'icône bureau Chrome, Vivaldi, puis Android.
+
+1. Installation et démarrage
+[ ] Installation PWA / compilation et installation APK
+[ ] Affichage V1.0 TEST
+[ ] Démarrage depuis l'icône
+[ ] Les cinq applications existantes restent intactes
+[ ] Les cinq raccourcis apparaissent correctement
+
+2. Configuration et lancement
+[ ] Les liens PWA peuvent être renseignés
+[ ] Une adresse incorrecte est refusée
+[ ] Les liens sont mémorisés après fermeture
+[ ] Ouverture Suivi Proximité ASEI
+[ ] Ouverture PV Déploiement ASEI
+[ ] Ouverture Remonte GLPI
+[ ] Ouverture Gestionnaire de fichiers ASEI
+[ ] Ouverture Planning ASEI
+[ ] Retour possible au lanceur
+[ ] Données et paramètres de chaque application conservés
+[ ] Dernière ouverture demandée correctement affichée
+
+3. Personnalisation
+[ ] Ajout et retrait d'un favori
+[ ] Modification de l'ordre des applications
+[ ] Favoris et ordre conservés après redémarrage
+[ ] Rétablissement de l'ordre initial
+
+4. Sauvegardes
+[ ] Sauvegarde JSON créée
+[ ] Restauration après aperçu et confirmation
+[ ] Refus d'une sauvegarde incompatible
+
+5. Contrôles spécifiques
+[ ] PWA : réouverture hors ligne du lanceur / Android : détection
+    des cinq APK et affichage des versions installées
+[ ] PWA : ouverture PWA ou onglet selon le navigateur / Android :
+    ouverture native et bouton de repli PWA si adresse configurée
+
+Remarques : indiquer si les PWA existantes s'ouvrent en fenêtre autonome
+ou dans un onglet. Ne pas désinstaller une application pour tester le repli.
