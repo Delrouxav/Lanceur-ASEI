@@ -1,8 +1,8 @@
-LANCEUR ASEI — V1.1 TEST
+LANCEUR ASEI — V1.1 DÉFINITIVE
 =======================
 
 NOUVEAUTÉ
-Sixième application : Entrées de stock ASEI V1.0.1.
+Sixième application : Entrées de stock ASEI (compatible V1.1 DÉFINITIVE).
 L'adresse PWA confirmée est https://delrouxav.github.io/Entrees-Stock-ASEI./
 (le point avant la barre oblique fait partie de l'adresse).
 Android : identifiant natif fr.asei.entreesstock. Le lanceur ouvre directement
@@ -13,7 +13,7 @@ Le lanceur reste indépendant : il ne modifie aucune donnée des six
 applications ni leurs bases Supabase, et n'installe aucune application.
 
 MISE À JOUR
-Avant de remplacer la V1.0 DÉFINITIVE, sauvegarde les paramètres depuis
+Avant de remplacer la version installée, sauvegarde les paramètres depuis
 le lanceur sur chaque appareil/navigateur. La nouvelle version reprend
 automatiquement les cinq anciens liens, leurs favoris, leur ordre et la
 dernière ouverture, puis ajoute Entrées de stock en fin d'ordre normal.
@@ -26,13 +26,13 @@ du Lanceur ASEI, à la racine publiée. Copies notamment index.html,
 model.js, app.js, sw.js, manifest.webmanifest et le nouveau fichier
 icons/stock.png. Remplacement de tous les fichiers web autorisé.
 Commit, Push, attendre GitHub Pages et ouvrir la PWA installée.
-Fermer/réouvrir ou Ctrl+F5 si nécessaire. Vérifier V1.1 TEST et six cartes.
+Fermer/réouvrir ou Ctrl+F5 si nécessaire. Vérifier V1.1 DÉFINITIVE et six cartes.
 Ne désinstalle pas la PWA et ne vide pas ses données.
 Identité /asei-apps/lanceur et scope inchangés.
 
 ANDROID
 Ouvre LanceurASEI (archive Android) dans Android Studio, compile
-et installe par-dessus la V1.0 avec la même signature. Pas de nouveau
+et installe par-dessus la version installée avec la même signature. Pas de nouveau
 package, d'autorisation réseau ni de modification Supabase. Vérifie
 que les six applications sont détectées et ouvre Entrées de stock.
 L'ordre et les favoris conservent le même fonctionnement.
@@ -61,3 +61,6 @@ interface simulée PWA/Android, installation vierge et mise à jour,
 vérification des packages, de l'icône et de l'identité PWA.
 L'APK n'est pas compilé ici et l'ouverture réelle des liens doit être
 vérifiée dans Chrome, Vivaldi et sur le Nothing.
+
+PASSAGE EN DÉFINITIVE — 21/12/2026
+Sur demande de l’utilisateur, passage de la V1.1 TEST en version définitive. Les six applications, adresses, paramètres, favoris, ordre, sauvegardes, package et identités PWA restent inchangés. Cette mise à jour change uniquement les libellés, la version Android, le renouvellement du cache et la documentation. Les tests de migration et de non-régression automatisés sont rejoués. La compilation Android et le déploiement GitHub Pages sont à réaliser sur votre PC.

@@ -1,8 +1,8 @@
-LANCEUR ASEI — V1.1 TEST
+LANCEUR ASEI — V1.1 DÉFINITIVE
 Tests sur Chrome et Vivaldi (PWA installées), puis Android.
 
 [ ] Sauvegarde des paramètres V1.0 réalisée avant mise à jour.
-[ ] V1.1 TEST affichée sans désinstallation.
+[ ] V1.1 DÉFINITIVE affichée sans désinstallation.
 [ ] Six raccourcis avec leurs icônes ; cinq anciens liens conservés.
 [ ] Ordre, favoris et dernière ouverture précédente conservés.
 [ ] Ouverture Entrées de stock depuis la PWA avec son URL exacte.
