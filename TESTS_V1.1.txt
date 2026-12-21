@@ -1,0 +1,18 @@
+LANCEUR ASEI — V1.1 TEST
+Tests sur Chrome et Vivaldi (PWA installées), puis Android.
+
+[ ] Sauvegarde des paramètres V1.0 réalisée avant mise à jour.
+[ ] V1.1 TEST affichée sans désinstallation.
+[ ] Six raccourcis avec leurs icônes ; cinq anciens liens conservés.
+[ ] Ordre, favoris et dernière ouverture précédente conservés.
+[ ] Ouverture Entrées de stock depuis la PWA avec son URL exacte.
+[ ] Android : Entrées de stock détectée et ouverte directement.
+[ ] Les cinq autres applications s'ouvrent toujours correctement.
+[ ] Modifier l'adresse stock, enregistrer, fermer et réouvrir.
+[ ] Favoris, changement d'ordre et sauvegarde JSON à six.
+[ ] Restaurer une ancienne sauvegarde à cinq : nouveau raccourci présent,
+    anciennes adresses et favoris restaurés.
+[ ] PWA : coexistence des six PWA d'applications et du lanceur.
+[ ] Aucune perte de données dans les six applications.
+
+Ne pas désinstaller ni effacer les données pour ces contrôles.
