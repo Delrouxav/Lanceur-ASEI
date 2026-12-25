@@ -1,66 +1,38 @@
-LANCEUR ASEI — V1.1 DÉFINITIVE
-=======================
+LANCEUR ASEI — V1.2 TEST
+========================
 
-NOUVEAUTÉ
-Sixième application : Entrées de stock ASEI (compatible V1.1 DÉFINITIVE).
-L'adresse PWA confirmée est https://delrouxav.github.io/Entrees-Stock-ASEI./
-(le point avant la barre oblique fait partie de l'adresse).
-Android : identifiant natif fr.asei.entreesstock. Le lanceur ouvre directement
-l'application Android si elle est installée et accessible. Le bouton PWA
-reste disponible si une adresse HTTPS est configurée.
+Nouveauté du 25/12/2026 : septième application, PV Recette & Location ASEI.
+Adresse : https://delrouxav.github.io/PV-Recette-Location-ASEI/
+Identifiant Android : fr.asei.recettelocation.
+Les six autres applications, leurs URL existantes, l'ordre, les favoris,
+la dernière ouverture et le stockage local restent inchangés.
+Les sauvegardes JSON à cinq ou six applications sont aussi acceptées :
+seules les nouvelles cartes sont ajoutées, avec leurs adresses par défaut.
 
-Le lanceur reste indépendant : il ne modifie aucune donnée des six
-applications ni leurs bases Supabase, et n'installe aucune application.
+PWA : sauvegarder les paramètres, décompresser l'archive et remplacer
+les fichiers dans le dépôt GitHub existant du Lanceur ASEI, à la racine
+publiée (y compris icons/recette.png). Commit, Push, attendre GitHub Pages.
+Fermer/réouvrir la PWA installée. Vérifier V1.2 TEST et sept cartes.
+Ne pas désinstaller ni effacer les données du navigateur.
+Identité /asei-apps/lanceur et scope ./ conservés.
 
-MISE À JOUR
-Avant de remplacer la version installée, sauvegarde les paramètres depuis
-le lanceur sur chaque appareil/navigateur. La nouvelle version reprend
-automatiquement les cinq anciens liens, leurs favoris, leur ordre et la
-dernière ouverture, puis ajoute Entrées de stock en fin d'ordre normal.
-Son URL est préconfigurée. Tu peux modifier ou effacer cette URL.
-Les anciennes sauvegardes JSON à cinq applications restent compatibles.
+Android : sauvegarder les paramètres ; ouvrir le dossier LanceurASEI
+dans Android Studio ; voir INSTALLATION_ANDROID.txt. Installer l'APK
+par-dessus avec la même signature. Le lanceur ouvre les APK installées
+ou les URL PWA configurées. Il n'installe aucune application.
 
-PWA CHROME / VIVALDI
-Décompresse l'archive PWA et mets à jour le dépôt GitHub EXISTANT
-du Lanceur ASEI, à la racine publiée. Copies notamment index.html,
-model.js, app.js, sw.js, manifest.webmanifest et le nouveau fichier
-icons/stock.png. Remplacement de tous les fichiers web autorisé.
-Commit, Push, attendre GitHub Pages et ouvrir la PWA installée.
-Fermer/réouvrir ou Ctrl+F5 si nécessaire. Vérifier V1.1 DÉFINITIVE et six cartes.
-Ne désinstalle pas la PWA et ne vide pas ses données.
-Identité /asei-apps/lanceur et scope inchangés.
-
-ANDROID
-Ouvre LanceurASEI (archive Android) dans Android Studio, compile
-et installe par-dessus la version installée avec la même signature. Pas de nouveau
-package, d'autorisation réseau ni de modification Supabase. Vérifie
-que les six applications sont détectées et ouvre Entrées de stock.
-L'ordre et les favoris conservent le même fonctionnement.
-
-PARAMÈTRES
-Si un lien manque, Paramètres > Adresses PWA :
+Paramètres > Adresses PWA : les liens restent modifiables.
 - Suivi Proximité : https://delrouxav.github.io/suivi-asei/
 - PV Déploiement : https://delrouxav.github.io/PV-Deploiement-ASEI/
 - Remonte GLPI : https://delrouxav.github.io/Remonte-GLPI-PWA/
 - Gestionnaire de fichiers : https://delrouxav.github.io/Gestionnaire-Fichiers-ASEI/
 - Planning : https://delrouxav.github.io/Planning-ASEI/
 - Entrées de stock : https://delrouxav.github.io/Entrees-Stock-ASEI./
-Les cinq premières adresses existantes ne sont pas remplacées.
-Enregistre les modifications. Les favoris passent en tête de liste.
-La PWA peut ouvrir une fenêtre installée ou un onglet selon le navigateur
-et la capture des liens. Le compteur indique les liens configurés /
-applications détectées, pas la disponibilité effective de chaque site.
-Sauvegarder et Restaurer utilisent le JSON local (liens, favoris, ordre),
-sans données des applications. Ne publie pas tes sauvegardes.
-Ne stocke aucun secret dans les adresses. L'historique de dernière
-ouverture n'est pas inclus dans le JSON.
+- PV Recette & Location : https://delrouxav.github.io/PV-Recette-Location-ASEI/
+Les anciens liens enregistrés ne sont pas remplacés.
+Les données/sauvegardes des applications restent indépendantes.
+Le compteur n'est pas une vérification de disponibilité des sites.
+Les sauvegardes JSON contiennent uniquement les réglages du lanceur.
 
-VALIDATION
-Tests automatisés : modèle, migration V1.0 et sauvegardes antérieures,
-interface simulée PWA/Android, installation vierge et mise à jour,
-vérification des packages, de l'icône et de l'identité PWA.
-L'APK n'est pas compilé ici et l'ouverture réelle des liens doit être
-vérifiée dans Chrome, Vivaldi et sur le Nothing.
-
-PASSAGE EN DÉFINITIVE — 21/12/2026
-Sur demande de l’utilisateur, passage de la V1.1 TEST en version définitive. Les six applications, adresses, paramètres, favoris, ordre, sauvegardes, package et identités PWA restent inchangés. Cette mise à jour change uniquement les libellés, la version Android, le renouvellement du cache et la documentation. Les tests de migration et de non-régression automatisés sont rejoués. La compilation Android et le déploiement GitHub Pages sont à réaliser sur votre PC.
+La compilation Android et l'ouverture réelle des liens doivent être
+vérifiées sur PC et Nothing avant de passer en définitive.

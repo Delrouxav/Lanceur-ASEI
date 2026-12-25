@@ -1,4 +1,3 @@
-PWA V1.1 DÉFINITIVE : identité /asei-apps/lanceur, start_url ./ et scope ./ conservés.
-Le cache du lanceur est versionné et contient l'icône Entrées de stock.
-Les identités des six applications ne sont pas modifiées.
+PWA V1.2 TEST : identité /asei-apps/lanceur, start_url ./ et scope ./ conservés.
+Nouveau cache versionné, nouvelle icône recette.
 Ne pas effacer les données des sites ni désinstaller les PWA existantes.

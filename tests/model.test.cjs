@@ -1,11 +1,11 @@
 const assert=require('node:assert/strict'),M=require('../model.js');
 let s=M.defaults();
-assert.equal(M.APPS.length,6);assert.equal(new Set(M.APPS.map(a=>a.package)).size,6);
+assert.equal(M.APPS.length,7);assert.equal(new Set(M.APPS.map(a=>a.package)).size,7);
 for(let url of ['javascript:alert(1)','http://example.test/','file:///example','https://user:pass@example.com/','https://foo bar/','https://','data:text/html,hi','//example.org/'])assert.throws(()=>M.safeUrl(url));
 assert.equal(M.safeUrl('  https://example.org/app  '),'https://example.org/app');
 s.urls.pv='https://example.org/pv/';s.urls.proximite='https://example.org/suivi/';
 s=M.toggle(s,'pv');assert.equal(M.ordered(s)[0].id,'pv');
-s=M.shift(s,'planning',-1);assert.deepEqual(s.order,['proximite','pv','glpi','planning','fichiers','stock']);
+s=M.shift(s,'planning',-1);assert.deepEqual(s.order,['proximite','pv','glpi','planning','fichiers','stock','recette']);
 let clone=M.restore(M.backup(s));assert.deepEqual(clone,s);
 assert.throws(()=>M.restore('bad'));assert.throws(()=>M.restore(JSON.stringify({kind:'planning-asei-backup',version:1,state:s})));
 assert.throws(()=>M.normalizeState({...s,order:['pv','pv','pv','pv','pv']}));
@@ -15,7 +15,7 @@ const text=M.backup({...s,recent:{id:'pv',time:new Date().toISOString()}});asser
 const previous={format:1,urls:{proximite:'https://example.org/suivi/',pv:'https://example.org/pv/',glpi:'https://example.org/glpi/',fichiers:'https://example.org/fichiers/',planning:'https://example.org/planning/'},order:['pv','planning','proximite','fichiers','glpi'],favorites:['planning','pv'],recent:{id:'glpi',time:'2026-12-19T23:00:00.000Z'}};
 const old=JSON.stringify(previous);
 const migrated=M.normalizeState(previous);
-assert.deepEqual(migrated,{...previous,urls:{...previous.urls,stock:M.defaults().urls.stock},order:[...previous.order,'stock']});
+assert.deepEqual(migrated,{...previous,urls:{...previous.urls,stock:M.defaults().urls.stock,recette:M.defaults().urls.recette},order:[...previous.order,'stock','recette']});
 assert.equal(JSON.stringify(previous),old);
 assert.deepEqual(M.normalizeState(migrated),migrated);
 assert.deepEqual(M.restore(JSON.stringify({kind:'lanceur-asei-settings',version:1,state:previous})),migrated);
@@ -27,4 +27,13 @@ assert.throws(()=>M.normalizeState({...previous,order:['pv','planning','proximit
 assert.throws(()=>M.normalizeState({...previous,favorites:['stock']}));
 assert.throws(()=>M.normalizeState({...previous,urls:{...previous.urls,glpi:'javascript:alert(1)'}}));
 assert.equal(M.ordered(M.toggle(migrated,'stock')).filter(x=>x.id==='stock').length,1);
-console.log('PASS : six identifiants distincts, migration V1.0, restauration des anciens JSON, favoris/ordre, adresses et rejet des paramètres invalides.');
+const previous6={...previous,urls:{...previous.urls,stock:'https://example.org/custom-stock/'},order:['stock',...previous.order],favorites:['stock','pv'],recent:{id:'stock',time:'2026-12-25T10:00:00.000Z'}};
+const migrated6=M.normalizeState(previous6);
+assert.deepEqual(migrated6,{...previous6,urls:{...previous6.urls,recette:M.defaults().urls.recette},order:[...previous6.order,'recette']});
+assert.deepEqual(M.restore(JSON.stringify({kind:'lanceur-asei-settings',version:1,state:previous6})),{...migrated6});
+assert.equal(M.APPS.find(a=>a.id==='recette').package,'fr.asei.recettelocation');
+assert.equal(M.defaults().urls.recette,'https://delrouxav.github.io/PV-Recette-Location-ASEI/');
+assert.equal(M.normalizeState({...migrated6,urls:{...migrated6.urls,recette:''}}).urls.recette,'');
+assert.equal(M.normalizeState({...migrated6,urls:{...migrated6.urls,recette:'https://example.org/custom-recette/'}}).urls.recette,'https://example.org/custom-recette/');
+assert.throws(()=>M.normalizeState({...previous6,order:[...previous6.order.slice(1),'recette']}));
+console.log('PASS : sept identifiants distincts, migration V1.0 et V1.1, restauration, favoris/ordre et adresses.');

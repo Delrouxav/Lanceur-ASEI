@@ -1,0 +1,10 @@
+LANCEUR ASEI — V1.2 TEST
+[ ] Sauvegarde des paramètres V1.1 avant mise à jour.
+[ ] V1.2 TEST et sept cartes, sans désinstallation.
+[ ] Six anciens liens, ordre, favoris conservés.
+[ ] Ouverture de PV Recette & Location depuis la PWA installée.
+[ ] Android : ouverture directe de PV Recette & Location si APK installée.
+[ ] Ouverture des six autres applications inchangée.
+[ ] Ancienne sauvegarde JSON (5 ou 6 applications) restaurable dans une copie de test.
+[ ] Sauvegarde JSON à sept applications ; conservation des paramètres après redémarrage.
+[ ] Coexistence des PWA installées.
