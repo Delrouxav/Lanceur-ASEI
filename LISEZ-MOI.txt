@@ -1,4 +1,4 @@
-LANCEUR ASEI — V1.2 TEST
+LANCEUR ASEI — V1.2 DÉFINITIVE
 ========================
 
 Nouveauté du 25/12/2026 : septième application, PV Recette & Location ASEI.
@@ -12,7 +12,7 @@ seules les nouvelles cartes sont ajoutées, avec leurs adresses par défaut.
 PWA : sauvegarder les paramètres, décompresser l'archive et remplacer
 les fichiers dans le dépôt GitHub existant du Lanceur ASEI, à la racine
 publiée (y compris icons/recette.png). Commit, Push, attendre GitHub Pages.
-Fermer/réouvrir la PWA installée. Vérifier V1.2 TEST et sept cartes.
+Fermer/réouvrir la PWA installée. Vérifier V1.2 DÉFINITIVE et sept cartes.
 Ne pas désinstaller ni effacer les données du navigateur.
 Identité /asei-apps/lanceur et scope ./ conservés.
 
@@ -34,5 +34,10 @@ Les données/sauvegardes des applications restent indépendantes.
 Le compteur n'est pas une vérification de disponibilité des sites.
 Les sauvegardes JSON contiennent uniquement les réglages du lanceur.
 
-La compilation Android et l'ouverture réelle des liens doivent être
-vérifiées sur PC et Nothing avant de passer en définitive.
+PASSAGE EN DÉFINITIVE — 25/12/2026
+Xavier a confirmé les derniers contrôles du lanceur sur PC et Nothing.
+Les sept raccourcis, réglages, données locales et code fonctionnel restent
+identiques au TEST validé. Seuls le libellé, les métadonnées Android,
+le cache PWA et la documentation changent. Réinstaller par-dessus avec
+la même signature après sauvegarde. Conserver la version TEST de secours.
+La nouvelle APK doit être recompilée sur le PC.

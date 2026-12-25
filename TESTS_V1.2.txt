@@ -1,6 +1,6 @@
-LANCEUR ASEI — V1.2 TEST
-[ ] Sauvegarde des paramètres V1.1 avant mise à jour.
-[ ] V1.2 TEST et sept cartes, sans désinstallation.
+LANCEUR ASEI — V1.2 DÉFINITIVE
+[ ] Sauvegarde des paramètres V1.2 TEST avant mise à jour.
+[ ] V1.2 DÉFINITIVE et sept cartes, sans désinstallation.
 [ ] Six anciens liens, ordre, favoris conservés.
 [ ] Ouverture de PV Recette & Location depuis la PWA installée.
 [ ] Android : ouverture directe de PV Recette & Location si APK installée.
